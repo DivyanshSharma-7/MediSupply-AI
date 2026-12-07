@@ -1,103 +1,166 @@
 # MediSupply AI
 
-AI-powered healthcare medicine inventory intelligence platform that predicts medicine stockouts, detects near-expiry inventory, recommends redistribution between healthcare facilities, and generates procurement suggestions.
+**AI-Powered Healthcare Medicine Inventory Intelligence Platform**
+
+MediSupply AI is an intelligent healthcare inventory management platform designed to help healthcare facilities manage medicine availability, predict potential stockouts, monitor medicine expiry, and redistribute surplus inventory efficiently.
+
+The platform uses data-driven intelligence to support better inventory decisions and reduce medicine wastage.
+
+## Key Features
+
+### 1. Healthcare Inventory Management
+- Manage multiple healthcare facilities.
+- Monitor medicine stock levels and availability.
+- Track inventory batches and consumption records.
+
+### 2. AI-Based Stockout Prediction
+- Analyze historical medicine consumption.
+- Estimate future medicine demand.
+- Identify medicines at risk of stockouts.
+- Classify inventory risk into CRITICAL, HIGH, MEDIUM, and SAFE levels.
+
+### 3. Medicine Expiry Intelligence
+- Monitor medicine batch expiry dates.
+- Identify expired and near-expiry medicines.
+- Apply First Expiry, First Out (FEFO) principles.
+- Estimate potential medicine wastage.
+
+### 4. Smart Medicine Redistribution
+- Identify facilities with surplus medicine inventory.
+- Recommend transfers to facilities facing shortages.
+- Protect donor facility reserve stock.
+- Validate receiver requirements before transfer completion.
+- Track transfer proposals and transaction history.
+
+### 5. Transfer Management
+- Generate redistribution proposals.
+- Approve or reject pending proposals.
+- Complete approved transfers.
+- Update inventory and batch quantities safely.
+- Prevent duplicate transfer completion.
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, JavaScript, Tailwind CSS, Recharts
-- **Backend:** Python, FastAPI, Uvicorn, SQLAlchemy
-- **Database:** SQLite (WAL mode enabled)
-- **Data Processing:** Pandas, NumPy
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Styling | Tailwind CSS |
+| Charts | Recharts |
+| Backend | Python, FastAPI, Uvicorn |
+| Database | SQLite, SQLAlchemy |
+| Data Processing | Pandas, NumPy |
+| Testing | Pytest |
+
+## System Architecture
+
+```text
+                 MediSupply AI
+                       |
+          +------------+------------+
+          |                         |
+     React Frontend             FastAPI Backend
+          |                         |
+     Dashboard UI             Business Logic
+          |                         |
+     API Integration       Prediction & Analytics
+          |                         |
+          +------------+------------+
+                       |
+                  SQLite Database
+                       |
+          +------------+------------+
+          |            |            |
+       Inventory    Expiry     Redistribution
+       Management  Intelligence   Management
+```
 
 ## Project Structure
 
 ```text
 MediSupply AI/
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── routes/
-│   │   │       └── health.py       # API & SQLite readiness endpoint
-│   │   ├── core/
-│   │   │   └── config.py           # Environment-backed Settings
-│   │   ├── db/
-│   │   │   ├── database.py         # SQLite engine & session lifecycle
-│   │   │   └── models.py           # SQLAlchemy ORM models
-│   │   ├── schemas/                # Pydantic request/response schemas
-│   │   ├── services/               # Forecasting & analytics modules
-│   │   └── main.py                 # FastAPI entrypoint & CORS setup
-│   ├── .env.example
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── services/
-│   │   │   └── api.js              # Fetch client configured via VITE_API_BASE_URL
-│   │   ├── App.jsx                 # Foundation shell & health check UI
-│   │   ├── index.css               # Tailwind CSS directives
-│   │   └── main.jsx
-│   ├── .env.example
-│   ├── index.html
-│   ├── package.json
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
-│   └── vite.config.js
-├── .gitignore
-└── README.md
+|
+|-- backend/
+|   |-- app/
+|   |   |-- api/
+|   |   |   |-- routes/
+|   |   |-- core/
+|   |   |-- db/
+|   |   |-- schemas/
+|   |   |-- services/
+|   |   |-- main.py
+|   |
+|   |-- tests/
+|   |-- requirements.txt
+|   |-- .env.example
+|
+|-- frontend/
+|   |-- src/
+|   |-- public/
+|   |-- package.json
+|   |-- .env.example
+|
+|-- .gitignore
+|-- README.md
 ```
 
-## Prerequisites
+*Note: This is a simplified project structure; additional modules and files may exist.*
 
-- **Python** 3.11+ (tested on Python 3.14)
-- **Node.js** 18+ and **npm**
+## Getting Started
 
-## Environment Variables
+### Prerequisites
 
-### Backend (`backend/.env`)
+- Python 3.11 or later
+- Node.js and npm
+- Git
 
-Copy `backend/.env.example` to `backend/.env` if not already present:
+### 1. Clone the Repository
 
-```env
-APP_NAME="MediSupply AI API"
-APP_VERSION="0.1.0"
-ENVIRONMENT="development"
-DEBUG=true
-HOST="0.0.0.0"
-PORT=8000
-DATABASE_URL="sqlite:///./medisupply.db"
-CORS_ORIGINS="http://localhost:5173,http://127.0.0.1:5173"
+```bash
+git clone https://github.com/DivyanshSharma-7/MediSupply-AI.git
+cd MediSupply-AI
 ```
 
-### Frontend (`frontend/.env`)
+### 2. Start the Backend
 
-Copy `frontend/.env.example` to `frontend/.env` if not already present:
-
-```env
-VITE_APP_NAME="MediSupply AI"
-VITE_API_BASE_URL="http://localhost:8000"
-```
-
-## Running Backend & Frontend Independently
-
-Both services are decoupled and run in separate terminals.
-
-### 1. Run the FastAPI Backend
+Open a terminal:
 
 ```powershell
 cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m app.db.seed
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-> **macOS / Linux:** replace `.\.venv\Scripts\Activate.ps1` with `source .venv/bin/activate`.
+Create and activate a virtual environment:
 
-Once running:
-- API Docs (Swagger UI): `http://localhost:8000/docs`
-- Health Check (includes SQLite check): `http://localhost:8000/api/v1/health`
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-### 2. Run the React Frontend
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Initialize the simulated database:
+
+```powershell
+python -m app.db.seed
+```
+
+Start the FastAPI server:
+
+```powershell
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Backend API:
+
+- API documentation: http://localhost:8000/docs
+- Health check: http://localhost:8000/api/v1/health
+
+### 3. Start the Frontend
+
+Open a second terminal:
 
 ```powershell
 cd frontend
@@ -105,12 +168,52 @@ npm install
 npm run dev
 ```
 
-> **Windows PowerShell note:** If PowerShell blocks `npm.ps1` due to execution policy, use `npm.cmd install` and `npm.cmd run dev`.
+For Windows PowerShell, use `npm.cmd install` and `npm.cmd run dev` if the npm execution policy causes problems.
 
-Once running:
-- Frontend App: `http://localhost:5173`
+Frontend:
 
-## Verification
+http://localhost:5173
 
-1. Start the backend and visit `http://localhost:8000/api/v1/health` — verify `"status": "ok"` and `"connected": true`.
-2. Start the frontend and open `http://localhost:5173` — the header badge should display **Backend Connected**, along with SQLite and Pandas/NumPy runtime details.
+Keep both backend and frontend servers running while using the application.
+
+## Testing and Verification
+
+The project has been tested with:
+
+- **22/22 backend tests passing** across stockout prediction, expiry intelligence, and redistribution.
+- Successful Vite production build.
+- API endpoint and health-check verification.
+- Redistribution workflow verification, including approval, rejection, completion, and duplicate-completion protection.
+
+## Current Development Status
+
+| Phase | Feature | Status |
+|---|---|---|
+| Phase 1 | Project Foundation | Completed |
+| Phase 2 | Database & Inventory Management | Completed |
+| Phase 3 | Stockout Prediction | Completed |
+| Phase 4 | Expiry Intelligence | Completed |
+| Phase 5 | Smart Medicine Redistribution | Completed |
+| Phase 6 | Procurement Suggestions | Planned |
+| Phase 7 | AI Decision Intelligence | Planned |
+
+## Important Notes
+
+- The application currently uses simulated healthcare inventory data.
+- Logistics and medicine transfers are simulated.
+- Procurement suggestions and advanced AI decision intelligence are planned future enhancements.
+- This prototype is intended for demonstration and development, not direct clinical or production use.
+- No real patient data is required.
+
+## Future Scope
+
+- Intelligent procurement recommendations.
+- Advanced AI-driven decision support.
+- Role-based access control.
+- Real-time inventory synchronization.
+- Integration with healthcare supply-chain systems.
+- Production deployment and scalability improvements.
+
+## Project Goal
+
+**To reduce medicine shortages and wastage through predictive intelligence, better inventory visibility, and smarter resource allocation across healthcare facilities.**
