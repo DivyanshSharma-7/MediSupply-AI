@@ -1,3 +1,4 @@
+
 """FastAPI entrypoint for MediSupply AI."""
 
 from contextlib import asynccontextmanager
@@ -15,15 +16,50 @@ from app.api.routes.predictions import router as predictions_router
 from app.api.routes.procurement import router as procurement_router
 from app.api.routes.redistribution import router as redistribution_router
 from app.core.config import get_settings
-from app.db.database import init_db
+from app.db.database import init_db, SessionLocal
+from app.db.models import (
+    HealthcareFacility,
+    Medicine,
+    Inventory,
+    MedicineBatch,
+    ConsumptionHistory,
+    IncomingShipment,
+    TransferProposal,
+    TransferHistory,
+)
+from app.db.seed import seed_database
 
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize SQLite schema and startup resources."""
+    """Initialize database and seed demo data only when all data tables are empty."""
     init_db()
+
+    data_models = [
+        HealthcareFacility,
+        Medicine,
+        Inventory,
+        MedicineBatch,
+        ConsumptionHistory,
+        IncomingShipment,
+        TransferProposal,
+        TransferHistory,
+    ]
+
+    with SessionLocal() as db:
+        database_is_empty = all(
+            db.query(model).first() is None for model in data_models
+        )
+
+    if database_is_empty:
+        print("Empty database detected. Loading MediSupply AI demo data...")
+        seed_database()
+        print("MediSupply AI demo data loaded successfully.")
+    else:
+        print("Existing database data detected. Skipping demo seeding.")
+
     yield
 
 
